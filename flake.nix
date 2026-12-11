@@ -9,7 +9,7 @@
     lectic.url = "github:gleachkr/lectic";
   };
 
-  outputs = inputs@{ self, nixpkgs, nix-tools, flake-utils, lectic, razzle, swine, nippy, ... }:
+  outputs = { self, nixpkgs, nix-tools, flake-utils, lectic, razzle, swine, nippy, ... }:
     let
       out = system:
         let

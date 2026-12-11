@@ -29,24 +29,11 @@ let
       name = "nvim-rtp";
       src = ./.;
 
-      buildPhase = ''
-        mkdir -p $out/nvim
-        mkdir -p $out/lua
-        rm init.lua
-      '';
-
       installPhase = ''
-        if [ -d "lua" ]; then
-          cp -r lua $out/lua
-          rm -r lua
-        fi
-        if [ -d "after" ]; then
-            cp -r after $out/after
-            rm -r after
-        fi
-        if [ ! -z "$(ls -A)" ]; then
-            cp -r -- * $out/nvim
-        fi
+        runHook preInstall
+        mkdir -p "$out"
+        cp -r after ftplugin plugin spell syntax "$out/"
+        runHook postInstall
       '';
     };
 
@@ -82,6 +69,7 @@ let
       vim-pug
       vim-javascript
       vim-fugitive
+      gitsigns-nvim
       vim-repeat
       vim-rhubarb
       vim-racket
@@ -139,22 +127,11 @@ let
       inherit plugins;
       withPython3 = true;
       withNodeJs = true;
-      extraPython3Packages = pyPkgs: with pyPkgs; [
-        pynvim
-        jupyter-client
-        cairosvg
-        pnglatex
-        plotly
-        pyperclip
-        ipykernel
-      ];
-      luaRcContent = '' 
-      vim.loader.enable()
-      vim.opt.rtp:prepend('${nvimRtp}/lua')
-      '' + builtins.readFile ./init.lua + ''
-      vim.opt.rtp:prepend('${nvimRtp}/nvim')
-      vim.opt.rtp:prepend('${nvimRtp}/after')
-      '';
+      luaRcContent = ''
+        vim.loader.enable()
+        vim.opt.rtp:prepend('${nvimRtp}')
+        vim.opt.rtp:append('${nvimRtp}/after')
+      '' + builtins.readFile ./init.lua;
       wrapperArgs = [
         "--set" "NVIM_APPNAME" "nvim-nix"
         "--prefix" "PATH" ":" "'${lib.makeBinPath externalPackages}'"

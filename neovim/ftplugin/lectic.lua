@@ -1,3 +1,4 @@
---override gO from nvim's markdown.lua from the runtime ftplugin
-vim.keymap.del('n', 'gO', { buffer = 0 })
-vim.keymap.set('n', 'gO', vim.lsp.buf.document_symbol)
+-- Remove Markdown's local outline key so the built-in LSP gO takes over.
+if vim.fn.maparg('gO', 'n', false, true).buffer == 1 then
+    vim.keymap.del('n', 'gO', { buffer = 0 })
+end
