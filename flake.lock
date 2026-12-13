@@ -211,11 +211,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1796925114,
-        "narHash": "sha256-4fbjRnRSmdIJIp7mt8NLDv+KmWjorUQmd6XthYDyFfg=",
+        "lastModified": 1797192023,
+        "narHash": "sha256-Mq5US+zvthWGC3ppFqcVrn2np6SezRDtqLPp64Feaf0=",
         "owner": "gleachkr",
         "repo": "lectic",
-        "rev": "dcf8b57c30eb277af07f53b217036c8bc56867ea",
+        "rev": "0de3879c15f895c9df8609522e1f505a36e07e70",
         "type": "github"
       },
       "original": {
